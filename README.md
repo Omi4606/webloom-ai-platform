@@ -34,13 +34,19 @@ Only the project's publishable key belongs in browser configuration. Never put a
 - Local AI is the baseline. Cloud AI providers stay optional and behind an adapter.
 - Demo content is clearly separated from persisted workspace data.
 
+## Local AI and laptop worker
+
+The authenticated workspace includes an AI Employee draft queue and laptop health/pairing view. The Windows worker connects outbound over HTTPS; pairing codes expire in 10 minutes and are stored as hashes. Its session token is stored as a hash in Supabase and encrypted with Windows DPAPI in the current user's `%LOCALAPPDATA%` folder. No inbound port is opened.
+
+See [`worker/README.md`](worker/README.md) for Windows setup. The starter local model is Ollama [`qwen2.5:1.5b`](https://ollama.com/library/qwen2.5), about 1 GB in Ollama's current catalog. It runs locally through [Ollama's generate API](https://docs.ollama.com/api/generate); the worker only sends task input and results through the Supabase project. The laptop must stay awake for work to run. This is not an always-on cloud worker. The worker only drafts task plans; it cannot browse files, run commands, or send/publish anything.
+
 ## First release sequence
 
 1. Authentication, workspace membership, and RLS-protected schema. (Implemented.)
 2. Live task inbox, CRM records, approval queue, and activity history. (Initial version implemented.)
-3. Laptop worker heartbeat and a narrow, authenticated job-claim flow.
-4. Local model adapter and content drafting.
+3. Laptop pairing, health, and a narrow authenticated local draft queue. (Initial version implemented.)
+4. Expand the AI Employee from local task plans into user-reviewed workflows.
 
-Approval decisions are persisted and audited, but no external sending/publishing executor is connected. Do not treat an approval record as an executed action. The laptop worker and AI provider adapters are not implemented yet.
+Approval decisions are persisted and audited, but no external sending/publishing executor is connected. Do not treat an approval record as an executed action. More AI Employee workflows and local/cloud model adapters remain future work.
 
 See `.env.example` for the safe client-side configuration surface.
