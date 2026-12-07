@@ -16,15 +16,15 @@ Open the URL printed by Vite. The current Command Centre is seeded with local sa
 
 ## Supabase configuration
 
-Set these values in `.env.local` when the new project is ready:
+The new `webloom-ai` project (`uvatqjeljhfsorjtdman`) is configured locally in the ignored `.env.local` file. If you need to reconnect it, use:
 
 ```env
-VITE_SUPABASE_URL=https://aipftwoiukxdfwpfzwsa.supabase.co
-VITE_SUPABASE_ANON_KEY=your-project-publishable-or-anon-key
-VITE_DEMO_MODE=true
+VITE_SUPABASE_URL=https://uvatqjeljhfsorjtdman.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-project-publishable-key
+VITE_DEMO_MODE=false
 ```
 
-Only the project's publishable/anon key belongs in the browser. Never put a service-role key, database password, or other secret in a `VITE_` variable. Auth and persisted data will be enabled after the database schema and row-level security policies are in place.
+Only the project's publishable key belongs in browser configuration. Never put a service-role key, database password, or other secret in a `VITE_` variable. Sign-up provisions a personal workspace; workspace-scoped RLS protects records. Existing empty workspaces show empty states rather than fabricated business metrics.
 
 ## Product principles
 
@@ -36,10 +36,11 @@ Only the project's publishable/anon key belongs in the browser. Never put a serv
 
 ## First release sequence
 
-1. Authentication, workspace membership, and RLS-protected schema.
-2. Task inbox and CRM records with useful filters and empty states.
-3. Approval records and audit history, with a server-side approval check before execution.
-4. Laptop worker heartbeat and a narrow, authenticated job-claim flow.
-5. Local model adapter and content drafting.
+1. Authentication, workspace membership, and RLS-protected schema. (Implemented.)
+2. Live task inbox, CRM records, approval queue, and activity history. (Initial version implemented.)
+3. Laptop worker heartbeat and a narrow, authenticated job-claim flow.
+4. Local model adapter and content drafting.
+
+Approval decisions are persisted and audited, but no external sending/publishing executor is connected. Do not treat an approval record as an executed action. The laptop worker and AI provider adapters are not implemented yet.
 
 See `.env.example` for the safe client-side configuration surface.
